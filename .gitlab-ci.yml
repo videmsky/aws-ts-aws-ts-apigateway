@@ -1,6 +1,3 @@
-default:
-  image: alpine:latest
-
 stages:
   - build
   - infrastructure-update
