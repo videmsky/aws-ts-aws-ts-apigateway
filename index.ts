@@ -6,6 +6,8 @@ import * as dynamoClient from "@aws-sdk/client-dynamodb";
 import * as dynamoLib from "@aws-sdk/lib-dynamodb";
 import * as apigateway from "@pulumi/aws-apigateway";
 
+import { readFileSync } from "fs";
+
 const name = "lotctl";
 const baseTags = {
 	owner: "laci",
@@ -60,6 +62,9 @@ const getHandler = new aws.lambda.CallbackFunction("GET", {
       body: JSON.stringify({ route, count }),
     };
   },
+  tags: {
+		...baseTags,
+	},
 });
 
 // Create an API endpoint
@@ -69,6 +74,10 @@ const endpoint = new apigateway.RestAPI(`${name}-endpoint`, {
     method: "GET",
     eventHandler: getHandler,
   }],
+  tags: {
+		...baseTags,
+	},
 });
 
 exports.endpoint = endpoint.url;
+export const readme = readFileSync("./Pulumi.README.md").toString();
