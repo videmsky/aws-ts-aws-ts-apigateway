@@ -1,4 +1,9 @@
 config:
+  aws-ts-apigateway:name: lotctl
+  aws-ts-apigateway:privateKey:
+    secure: AAABAGfsPaHnPzzVWJ5b919SESXl9gAXwzn0V7+MeTZDWHlGRCPUplHcbZNinhpE1Km7XmxjIeZF8kSN1tCFdTz8yLeFWCjv1oZb5hIhkbfsdQSObgdh3a2lAIrG0aQV33kyHYEU4NjLZGSqTLclFEbBF2KDANgv8AgU605VXbLIa3pwi/Vhlv9aX9Z9h3v3tm/gE43BCmQSCYO34wbucl0+swC/EyuIjSeCzPxAaqS8Ok6cZm4TRFutX4gAVhxpRKkT//LXkVdUVYN27AdwXAj+fABIT4z8P1JplmokcfwX+jAaRhjqXGfeKPqNV3ENxIHCasfji7I/i80z8FeJnudU+d+9tologhtqI0DC78RYgAYsLqIa78GfNqfhrmiPP35tnhkwJIkL2h6xjGzXE09McwTtxcZJm6puxR2u2jkb/PKN/ODA5aBSrNYsubwcYEtwSdBa9oC39HXlhnz7ggns+WwGPNfMHNXPuCWi7ffb8ld99uD4W4+pU8mp6YJkjpXsPgT8n09BLrYA/99kicRrFSQA
+  aws-ts-apigateway:pulumiAccessToken:
+    secure: AAABAHZX5Vd+j8IpwEd4y7rCUlpEdD876OVRE4ynBDdci06/qlNLI/3KLPUrcYHa9WkqkmxUj+e8IFTNIbrdrMicIle2SXJFWTcFEA==
   aws:region: us-west-2
 environment:
-  - lotctl
+  - lotctl-aws

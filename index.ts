@@ -1,14 +1,14 @@
 // Copyright 2016-2019, Pulumi Corporation.  All rights reserved.
 import * as pulumi from "@pulumi/pulumi";
 import * as aws from "@pulumi/aws";
+import "./deploy";
 
 import * as dynamoClient from "@aws-sdk/client-dynamodb";
 import * as dynamoLib from "@aws-sdk/lib-dynamodb";
 import * as apigateway from "@pulumi/aws-apigateway";
 
-import { readFileSync } from "fs";
-
-const name = "lotctl";
+const config = new pulumi.Config();
+const name = config.get("name");
 const baseTags = {
 	owner: "laci",
 	PulumiStack: pulumi.getStack(),
@@ -28,9 +28,7 @@ const counterTable = new aws.dynamodb.Table(`${name}-counter-table`, {
 	},
 });
 
-const getHandler = new aws.lambda.CallbackFunction("GET", {
-  // policies: [aws.iam.ManagedPolicy.AWSLambdaVPCAccessExecutionRole, aws.iam.ManagedPolicy.LambdaFullAccess],
-  name: `${name}-get-handler`,
+const getHandler = new aws.lambda.CallbackFunction(`${name}-get-handler`, {
   policies: ['arn:aws:iam::aws:policy/AdministratorAccess'],
   callback: async (ev, ctx) => {
     const event = <any>ev;
@@ -68,7 +66,7 @@ const getHandler = new aws.lambda.CallbackFunction("GET", {
 });
 
 // Create an API endpoint
-const endpoint = new apigateway.RestAPI(`${name}-endpoint`, {
+const apiEndpoint = new apigateway.RestAPI(`${name}-endpoint`, {
   routes: [{
     path: "/{route+}",
     method: "GET",
@@ -79,5 +77,4 @@ const endpoint = new apigateway.RestAPI(`${name}-endpoint`, {
 	},
 });
 
-exports.endpoint = endpoint.url;
-export const readme = readFileSync("./Pulumi.README.md").toString();
+export const endpoint = apiEndpoint.url;
