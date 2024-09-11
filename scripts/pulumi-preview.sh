@@ -8,4 +8,4 @@ export PATH=$PATH:$HOME/.pulumi/bin
 
 yarn install
 pulumi stack select team-ce/lotctl
-pulumi preview --yes
+pulumi preview
