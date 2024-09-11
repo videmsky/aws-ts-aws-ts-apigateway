@@ -2,6 +2,7 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as aws from "@pulumi/aws";
 import "./deploy";
+import "./migration";
 
 import * as dynamoClient from "@aws-sdk/client-dynamodb";
 import * as dynamoLib from "@aws-sdk/lib-dynamodb";
