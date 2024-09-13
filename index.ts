@@ -15,6 +15,9 @@ const baseTags = {
 	PulumiStack: pulumi.getStack(),
 };
 
+// Stack Reference
+// const networking = new pulumi.StackReference(config.require("networking"))
+
 // Create a mapping from 'route' to a count
 const counterTable = new aws.dynamodb.Table(`${name}-counter-table`, {
   attributes: [{
@@ -64,6 +67,9 @@ const getHandler = new aws.lambda.CallbackFunction(`${name}-get-handler`, {
   tags: {
 		...baseTags,
 	},
+  // vpcConfig: {
+  //   vpcId: networking.getOutput("vpcId"),
+  // },
 });
 
 // Create an API endpoint
