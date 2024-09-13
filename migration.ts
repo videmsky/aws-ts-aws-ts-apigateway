@@ -15,8 +15,17 @@ const bucket = new aws.s3.Bucket(`${name}-bucket`, {
   },
 });
 
+// Pulumi Import CLI Command
 // pulumi import aws:cloudwatch/metricAlarm:MetricAlarm test-alarm lotctl-cloudwatch-alarm
 // pulumi import -f existing-resources.json -o imported-resources.ts
+
+// Coexist with Terraform by consuming Terraform state file outputs
+// const remoteState = new terraform.state.RemoteStateReference("tf-local-state", {
+//   backendType: "local",
+//   path: "../terraform-vpc/terraform.tfstate",
+// });
+
+// const vpcId = remoteState.getOutput("vpc_id") as pulumi.Output<string>;
 
 
 // class LambdaStack extends pulumicdk.Stack {
