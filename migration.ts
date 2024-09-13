@@ -9,7 +9,7 @@ const baseTags = {
 };
 
 const bucket = new aws.s3.Bucket(`${name}-bucket`, {
-  acl: "public-read-write",
+  acl: "private",
   tags: {
     ...baseTags,
   },
@@ -18,13 +18,6 @@ const bucket = new aws.s3.Bucket(`${name}-bucket`, {
 // pulumi import aws:cloudwatch/metricAlarm:MetricAlarm test-alarm lotctl-cloudwatch-alarm
 // pulumi import -f existing-resources.json -o imported-resources.ts
 
-// import * as fs from 'fs';
-// import * as events from 'aws-cdk-lib/aws-events';
-// import * as events_targets from 'aws-cdk-lib/aws-events-targets';
-// import * as lambda from 'aws-cdk-lib/aws-lambda';
-// import { Duration } from 'aws-cdk-lib';
-// import * as pulumicdk from '@pulumi/cdk';
-// import { remapCloudControlResource } from './adapter';
 
 // class LambdaStack extends pulumicdk.Stack {
 //    constructor(id: string, options?: pulumicdk.StackOptions) {
