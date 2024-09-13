@@ -23,12 +23,12 @@ const deploymentSettings = new service.DeploymentSettings(`${name}-deployment-se
   sourceContext: {
     git: {
       branch: "refs/heads/main",
-      repoUrl: "git@gitlab.com:pulumi-scratch/aws-ts-apigateway.git",
-      gitAuth: {
-        sshAuth: {
-          sshPrivateKey: config.requireSecret("privateKey"),
-        }
-      }
+      repoUrl: "https://gitlab.com/pulumi-scratch/aws-ts-apigateway.git",
+      // gitAuth: {
+      //   sshAuth: {
+      //     sshPrivateKey: config.requireSecret("privateKey"),
+      //   }
+      // }
     }
   }
 });
