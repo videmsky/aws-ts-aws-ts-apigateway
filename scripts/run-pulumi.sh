@@ -7,6 +7,6 @@ set -e -x
 export PATH=$PATH:$HOME/.pulumi/bin
 
 yarn install
-pulumi stack select pulumi-scratch/lotctl
+pulumi stack select pulumi-scratch/dev
 pulumi up --yes
 pulumi logs > pulumi-log.txt
