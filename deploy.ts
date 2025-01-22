@@ -24,11 +24,6 @@ const deploymentSettings = new service.DeploymentSettings(`${name}-deployment-se
     git: {
       branch: "refs/heads/main",
       repoUrl: "https://gitlab.com/pulumi-scratch/aws-ts-apigateway.git",
-      // gitAuth: {
-      //   sshAuth: {
-      //     sshPrivateKey: config.requireSecret("privateKey"),
-      //   }
-      // }
     }
   }
 });
@@ -45,5 +40,5 @@ const ttlSchedule = new service.TtlSchedule(`${name}-ttlSchedule`, {
   organization: org,
   project: project,
   stack: stack,
-  timestamp: "2024-09-16T00:00:00Z"
+  timestamp: "2025-01-23T00:00:00Z"
 }, {dependsOn: [deploymentSettings]})
