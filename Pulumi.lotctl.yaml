@@ -1,6 +1,6 @@
 config:
   aws-ts-apigateway:name: lotctl
-  # aws-ts-apigateway:networking: pulumi-scratch/layer1-network/lotctl
+  # aws-ts-apigateway:networking: team-ce/layer1-network/lotctl
   aws:region: us-west-2
   aws-ts-apigateway:pulumiAccessToken:
     secure: AAABAFZ8MyReTJbfPwjauCG1I4I5FnCCA0TXWoe32JLHSsAge8JuhU9mfhN7Ky/W3o3ydrl1x3MaLzPV9QiVytXEd+zFVAOblv6A4w==
