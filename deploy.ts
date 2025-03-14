@@ -40,5 +40,5 @@ const ttlSchedule = new service.TtlSchedule(`${name}-ttlSchedule`, {
   organization: org,
   project: project,
   stack: stack,
-  timestamp: "2025-01-23T00:00:00Z"
+  timestamp: "2025-03-30T00:00:00Z"
 }, {dependsOn: [deploymentSettings]})
